@@ -1,0 +1,38 @@
+spring:
+  config:
+    import: "classpath:electron-security-defaults.yaml"
+  application:
+    name: free-electron-backend
+  datasource:
+    url: jdbc:postgresql://${SPRING_DATABASE_HOST:localhost}:${SPRING_DATABASE_PORT:5434}/${SPRING_DATABASE_NAME:freedb}
+    username: ${SPRING_DATABASE_USERNAME:postgres}
+    password: ${SPRING_DATABASE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    generate-ddl: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+rest:
+  external: "/public"
+  internal: "/private"
+
+com:
+  electron:
+    security:
+      find-uri: http://localhost:8080/private/api/v1/user/{email}
+      create-uri: http://localhost:8080/private/api/v1/user/create
+      client-id: ${ELECTRON_SECURITY_GOOGLE_CLIENT_ID:}
+      client-secret: ${ELECTRON_SECURITY_GOOGLE_CLIENT_SECRET:}
+
+free-electron-backend:
+
+logging:
+  level:
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
+    com.electron.security.config.SecurityConfig: DEBUG

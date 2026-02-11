@@ -1,0 +1,13 @@
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${com.electron.security.client-id}
+            client-secret: ${com.electron.security.client-secret}
+            scope:
+              - openid
+              - profile
+              - email
